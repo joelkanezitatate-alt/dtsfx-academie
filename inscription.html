@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dts.fx Académie | Inscription &amp; Formules</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container">
+      <a href="index.html" class="brand-logo">Dts.fx <span>Académie</span></a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="inscription.html" class="nav-cta active">Inscription</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero-banner">
+    <div class="hero-banner-inner">
+      <div class="hero-kicker-box">FORMULES • TARIFS • VALIDATION</div>
+      <h1>Rejoignez Dts.fx Académie</h1>
+      <p>Choisissez la formule adaptée à votre niveau et transmettez votre demande directement via WhatsApp ou Gmail.</p>
+      <div class="hero-actions">
+        <a href="programme.html" class="btn-outline-light">Voir le programme</a>
+        <a href="apropos.html" class="btn-outline-light">Nos coordonnées</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-wrap">
+
+    <!-- NOS FORMULES + FORMULAIRE D'INSCRIPTION -->
+    <section class="sheet-card">
+      <p class="kicker">PROGRAMMES &amp; TARIFS</p>
+      <h1 class="sheet-title">Nos formules</h1>
+
+      <div class="pricing-grid">
+        <div class="price-box">
+          <p class="price-tag">SOCLE STRATÉGIQUE</p>
+          <div class="price-amount">100 $</div>
+          <div class="price-name">Formation SMC / ICT</div>
+          <div class="price-meta">DURÉE : 1 MOIS</div>
+          <p class="price-desc">Comprendre la liquidité institutionnelle, les blocs de commande (Order Blocks) et la structure fine du marché.</p>
+        </div>
+
+        <div class="price-box">
+          <p class="price-tag">PRATIQUE GUIDÉE</p>
+          <div class="price-amount">150 $</div>
+          <div class="price-name">Accompagnement</div>
+          <div class="price-meta">DURÉE : 3 MOIS</div>
+          <p class="price-desc">Suivi hebdomadaire, corrections d'analyses personnalisées, débriefings réguliers et revue de journal de trading.</p>
+        </div>
+
+        <div class="price-box">
+          <p class="price-tag">PARCOURS COMPLET</p>
+          <div class="price-amount">200 $</div>
+          <div class="price-name">Formation + Suivi</div>
+          <div class="price-meta">FORMULE COMBINÉE</div>
+          <p class="price-desc">Combinaison personnalisée selon votre profil de départ, votre rythme d'apprentissage et vos objectifs personnels.</p>
+        </div>
+      </div>
+
+      <p class="note-line">Les tarifs annoncés correspondent aux modules standards dispensés au sein de Dts.fx Académie.</p>
+
+      <figure class="compact-figure full-photo">
+        <img src="images/7.jpeg" alt="Revue de marché et préparation">
+        <figcaption class="photo-caption">Suivi régulier et revue des setups.</figcaption>
+      </figure>
+
+      <div class="form-box">
+        <h2>Valider votre inscription</h2>
+        <form id="inscriptionForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="nom">Nom et Prénom *</label>
+              <input type="text" id="nom" required placeholder="Ex : Yowel T. Kanezi">
+            </div>
+
+            <div class="field">
+              <label for="telephone">Téléphone / WhatsApp *</label>
+              <input type="tel" id="telephone" required placeholder="Ex : +243 972 742 907">
+            </div>
+
+            <div class="field">
+              <label for="email">Votre adresse E-mail *</label>
+              <input type="email" id="email" required placeholder="Ex : candidat@gmail.com">
+            </div>
+
+            <div class="field">
+              <label for="formule">Formule choisie *</label>
+              <select id="formule" required>
+                <option value="Formation SMC / ICT (100 $ - 1 mois)">Formation SMC / ICT — 100 $ (1 mois)</option>
+                <option value="Accompagnement (150 $ - 3 mois)">Accompagnement — 150 $ (3 mois)</option>
+                <option value="Formation + Suivi (200 $ - Formule combinée)">Formation + Suivi — 200 $ (Formule combinée)</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="objectif">Objectifs &amp; disponibilité</label>
+              <textarea id="objectif" rows="3" placeholder="Précisez votre niveau et vos objectifs..."></textarea>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnWhatsapp" class="btn-wa">Envoyer sur WhatsApp</button>
+            <button type="button" id="btnGmail" class="btn-gm">Envoyer sur Gmail</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <!-- PETIT RUBAN BLEU BAS DE PAGE -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Dts.fx <span>Académie</span></div>
+          <ul class="footer-contact-list">
+            <li><strong>WhatsApp :</strong> +243 972 742 907 / +243 855 680 022</li>
+            <li><strong>E-mail :</strong> taiteshabani@gmail.com</li>
+            <li><strong>Instagram :</strong> @Dts_fx</li>
+          </ul>
+        </div>
+
+        <div class="footer-disclaimer-box">
+          <span class="footer-disclaimer-title">Avertissement sur les risques</span>
+          Le trading sur les marchés financiers comporte un niveau de risque élevé et peut ne pas convenir à tous les investisseurs. Dts.fx Académie dispense uniquement un enseignement éducatif et méthodologique et ne fournit aucun conseil en investissement ni gestion de portefeuille.
+        </div>
+      </div>
+
+      <p class="footer-copy">© 2026 Dts.fx Académie. Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>

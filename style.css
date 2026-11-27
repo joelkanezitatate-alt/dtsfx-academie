@@ -1,0 +1,705 @@
+:root {
+  --navy: #0B132B;
+  --navy-light: #1C2541;
+  --gold: #C5A059;
+  --gold-hover: #B08D48;
+  --bg-page: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --bg-soft: #EEF2F7;
+  --text-main: #1E293B;
+  --text-muted: #5A6772;
+  --border: #DCE3EC;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+/* Barre de navigation */
+.site-header {
+  background-color: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-logo {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-logo span {
+  color: var(--gold);
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--gold);
+}
+
+.nav-cta {
+  background-color: var(--gold);
+  color: var(--navy) !important;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  font-weight: 700 !important;
+}
+
+.nav-cta:hover {
+  background-color: var(--gold-hover);
+}
+
+/* Conteneur principal */
+.page-wrap {
+  max-width: 960px;
+  margin: 1.75rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.sheet-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 2.2rem;
+  box-shadow: 0 6px 20px rgba(11, 19, 43, 0.05);
+}
+
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+
+.sheet-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+}
+
+.lead-text {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  margin-bottom: 0.9rem;
+  max-width: 560px;
+}
+
+.sub-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+/* Disposition côte à côte */
+.split-row {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.8rem;
+  align-items: start;
+}
+
+/* Liste de piliers */
+.pillar-item {
+  margin-bottom: 1.05rem;
+}
+
+.pillar-item:last-child {
+  margin-bottom: 0;
+}
+
+.pillar-heading {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+
+.pillar-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Méthode en 3 étapes */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.2rem;
+}
+
+.step-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--gold);
+  margin-bottom: 0.7rem;
+}
+
+.step-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.step-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7A8894;
+  margin-bottom: 0.55rem;
+}
+
+.step-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Configurations graphiques */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.config-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.config-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Liste à puces accompagnement */
+.bullet-list {
+  margin-top: 0.8rem;
+  padding-left: 1.1rem;
+}
+
+.bullet-list li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.bullet-list strong {
+  color: var(--navy);
+}
+
+/* Formules et tarifs */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.price-box {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  border-radius: 4px;
+  padding: 1.25rem;
+}
+
+.price-box:nth-child(2) {
+  border-top-color: var(--gold);
+}
+
+.price-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.price-amount {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+}
+
+.price-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.price-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.price-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Photos compactes et légendes soignées */
+.compact-figure {
+  margin: 0;
+}
+
+.compact-figure img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.chart-figure img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.mini-figure {
+  max-width: 240px;
+  margin-left: auto;
+  margin-top: 1.2rem;
+}
+
+.mini-figure img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.photo-caption {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #64748B;
+  margin-top: 0.4rem;
+}
+
+.note-line {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.76rem;
+  color: #64748B;
+  margin-top: 1.1rem;
+}
+
+/* Contact & Formulaire */
+.contact-item {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-item:last-of-type {
+  border-bottom: none;
+}
+
+.contact-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 0.15rem;
+}
+
+.warning-box {
+  background-color: var(--bg-soft);
+  border-left: 3px solid var(--gold);
+  padding: 0.85rem 1rem;
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+.form-box {
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.form-box h2,
+.form-box h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.btn-wa {
+  background-color: #15803D;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-wa:hover {
+  background-color: #166534;
+}
+
+.btn-gm {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-gm:hover {
+  background-color: var(--navy-light);
+}
+
+@media (max-width: 768px) {
+  .split-row,
+  .steps-grid,
+  .two-col,
+  .pricing-grid,
+  .form-grid,
+  .btn-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet-card {
+    padding: 1.4rem;
+  }
+
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .mini-figure {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+/* Grand ruban bleu nuit d'annonce (Hero Banner) */
+.hero-banner {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+}
+
+.hero-banner-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.hero-kicker-box {
+  display: inline-block;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 3px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-banner h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-banner p {
+  color: #CBD5E1;
+  font-size: 1rem;
+  max-width: 620px;
+  margin: 0 auto 1.8rem;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.btn-gold-solid {
+  background-color: var(--gold);
+  color: var(--navy);
+  text-decoration: none;
+  padding: 0.75rem 1.35rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn-gold-solid:hover {
+  background-color: var(--gold-hover);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 0.75rem 1.35rem;
+  border-radius: 4px;
+  border: 1px solid #64748B;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-outline-light:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Ruban bleu nuit bas de page : disposition ordonnée et typographie soignée */
+footer.site-footer {
+  width: 100%;
+  max-width: 100%;
+  margin-top: auto;
+  background-color: var(--navy);
+  color: #CBD5E1;
+  border-top: 2px solid var(--gold);
+  padding: 1.6rem 1.5rem 1.2rem;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2rem;
+  align-items: start;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+}
+
+.footer-brand {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.55rem;
+}
+
+.footer-brand span {
+  color: var(--gold);
+}
+
+.footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #E2E8F0;
+}
+
+.footer-contact-list strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.footer-disclaimer-box {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #94A3B8;
+  text-align: left;
+}
+
+.footer-disclaimer-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.footer-copy {
+  margin-top: 0.9rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.3px;
+  color: #94A3B8;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+}
+.full-width-text {
+  max-width: 100% !important;
+}
+
+.compact-figure.full-photo img {
+  height: auto;
+  max-height: 340px;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+  background-color: var(--bg-soft);
+}
+
+.compact-figure.full-photo {
+  max-width: 100%;
+  margin-left: 0;
+  margin-top: 1.2rem;
+}
