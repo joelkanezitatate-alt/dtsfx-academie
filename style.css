@@ -703,3 +703,29 @@ footer.site-footer {
   margin-left: 0;
   margin-top: 1.2rem;
 }
+
+/* =========================================
+   CONSTELLATION DORÉE EN ARRIÈRE-PLAN
+   ========================================= */
+#dts-constellation-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(165deg, #061021 0%, #0b1e3d 55%, #071326 100%);
+}
+
+body {
+    background: transparent !important;
+}
+
+body > *:not(#dts-constellation-bg) {
+    position: relative;
+    z-index: 1;
+}
+
+section, main, header, footer, .container {
+    background-color: transparent;
+}

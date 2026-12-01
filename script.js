@@ -92,3 +92,97 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// =========================================
+// FLUX DE POINTS / CONSTELLATION DORÉE
+// =========================================
+(function () {
+    const canvas = document.getElementById("dts-constellation-bg");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    let width = 0;
+    let height = 0;
+    let points = [];
+
+    const config = {
+        count: 55,          // Nombre de points (léger et fluide)
+        maxDistance: 135,   // Distance max pour tracer une ligne entre deux points
+        speed: 0.45         // Vitesse de déplacement lent
+    };
+
+    function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        config.count = width < 768 ? 28 : 55;
+        initPoints();
+    }
+
+    function initPoints() {
+        points = [];
+        for (let i = 0; i < config.count; i++) {
+            const isGold = i % 3 !== 0; // Deux tiers dorés, un tiers bleu clair
+            points.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * config.speed * 2,
+                vy: (Math.random() - 0.5) * config.speed * 2,
+                radius: Math.random() * 2.2 + 1.4,
+                color: isGold ? "212, 175, 55" : "96, 165, 250",
+                alpha: Math.random() * 0.45 + 0.35
+            });
+        }
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Tracer les fines lignes entre points proches
+        for (let i = 0; i < points.length; i++) {
+            for (let j = i + 1; j < points.length; j++) {
+                const dx = points[i].x - points[j].x;
+                const dy = points[i].y - points[j].y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < config.maxDistance) {
+                    const opacity = (1 - dist / config.maxDistance) * 0.24;
+                    ctx.strokeStyle = `rgba(212, 175, 55, ${opacity.toFixed(3)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(points[i].x, points[i].y);
+                    ctx.lineTo(points[j].x, points[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // 2. Dessiner et déplacer chaque point
+        for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            // Rebond doux sur les bords de l'écran
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    draw();
+})();
