@@ -78,32 +78,42 @@
         <form id="inscriptionForm">
           <div class="form-grid">
             <div class="field">
-              <label for="nom">Nom et Prénom *</label>
+              <label for="nom">Nom et Prénom </label>
               <input type="text" id="nom" required placeholder="Ex : Yowel T. Kanezi">
             </div>
 
             <div class="field">
-              <label for="telephone">Téléphone / WhatsApp *</label>
+              <label for="telephone">Téléphone / WhatsApp </label>
               <input type="tel" id="telephone" required placeholder="Ex : +243 972 742 907">
             </div>
 
             <div class="field">
-              <label for="email">Votre adresse E-mail *</label>
+              <label for="email">Votre adresse E-mail </label>
               <input type="email" id="email" required placeholder="Ex : candidat@gmail.com">
             </div>
 
             <div class="field">
-              <label for="formule">Formule choisie *</label>
+              <label for="formule">Formule choisie </label>
               <select id="formule" required>
                 <option value="Formation SMC / ICT (100 $ - 1 mois)">Formation SMC / ICT — 100 $ (1 mois)</option>
                 <option value="Accompagnement (150 $ - 3 mois)">Accompagnement — 150 $ (3 mois)</option>
                 <option value="Formation + Suivi (200 $ - Formule combinée)">Formation + Suivi — 200 $ (Formule combinée)</option>
               </select>
             </div>
+             
+            <div class="field">
+              <label for="niveau-trading">Sélectionnez votre niveau de trading</label>
+              <select id="niveau-trading" name="niveau_trading" required>
+                <option value="" disabled selected> Sélectionnez votre niveau de trading </option>
+                <option value="Débutant">Débutant</option>
+                <option value="Intermédiaire">Intermédiaire</option>
+                <option value="Avancé">Avancé</option>
+              </select>
+            </div>
 
             <div class="field full">
               <label for="objectif">Objectifs &amp; disponibilité</label>
-              <textarea id="objectif" rows="3" placeholder="Précisez votre niveau et vos objectifs..."></textarea>
+              <textarea id="objectif" rows="3" placeholder="Précisez vos objectifs..."></textarea>
             </div>
           </div>
 
@@ -115,6 +125,15 @@
       </div>
     </section>
 
+  <div id="dts-form-confirmation" class="dts-confirmation-box" role="status" aria-live="polite" hidden style="display: none;">
+    <div class="dts-confirmation-icon" aria-hidden="true">✓</div>
+    <div class="dts-confirmation-body">
+        <h3>Demande envoyée vers WhatsApp</h3>
+        <p id="dts-confirmation-text">
+            Merci ! Votre demande d'inscription a bien été transférée vers WhatsApp. Notre équipe vous répondra très rapidement pour finaliser votre place.
+        </p>
+    </div>
+</div>
   </main>
 
   <script src="script.js"></script>
