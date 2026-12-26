@@ -124,7 +124,7 @@ function ouvrirLien(url) {
     }
 }
 
-  if (btnWhatsapp) {
+  if (btnWhatsapp && !form?.hasAttribute("data-firebase")) {
     btnWhatsapp.addEventListener("click", (e) => {
       e.preventDefault();
       const data = recupererDonnees();
@@ -136,7 +136,7 @@ function ouvrirLien(url) {
     });
   }
 
-  if (btnGmail) {
+  if (btnGmail && !form?.hasAttribute("data-firebase")) {
     btnGmail.addEventListener("click", (e) => {
       e.preventDefault();
       const data = recupererDonnees();
