@@ -1,0 +1,8 @@
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Clés privées Firebase Admin
+service-account*.json
+firebase-adminsdk-*.json
