@@ -1,106 +1,243 @@
+
 import { enregistrerCandidature } from "./firebase-services.js";
 
+// =========================================
+// CONFIGURATION DTS FX ACADEMIE
+// =========================================
+
+const ACADEMIE_WHATSAPP = "243972742907";
+const ACADEMIE_GMAIL = "dtsfx.academie@gmail.com";
+
+// =========================================
+// INITIALISATION
+// =========================================
+
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("inscriptionForm");
-  const btnWhatsapp = document.getElementById("btnWhatsapp");
-  const btnGmail = document.getElementById("btnGmail");
+    const form = document.getElementById("inscriptionForm");
+    const btnWhatsapp = document.getElementById("btnWhatsapp");
+    const btnGmail = document.getElementById("btnGmail");
 
-  if (!form) return;
+    if (!form) return;
 
-  const ACADEMIE_WHATSAPP = "243972742907";
-  const ACADEMIE_GMAIL = "taiteshabani@gmail.com";
+    // État de l'enregistrement
+    let candidatureEnregistree = null;
+    let enregistrementEnCours = null;
+    let signatureEnCours = null;
+    let actionEnCours = false;
 
-  function recupererDonnees() {
-    const nom = document.getElementById("nom").value.trim();
-    const telephone = document.getElementById("telephone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const formule = document.getElementById("formule").value;
-    const niveau = document.getElementById("niveau-trading").value;
-    const objectif = document.getElementById("objectif").value.trim();
+    // =========================================
+    // RECUPERATION DES DONNEES
+    // =========================================
 
-    if (!nom || !telephone || !email || !formule || !niveau) {
-      alert("Veuillez remplir tous les champs obligatoires.");
-      return null;
+    function recupererDonnees() {
+        // Validation native HTML
+        if (!form.reportValidity()) {
+            return null;
+        }
+
+        const nom = document.getElementById("nom").value.trim();
+        const telephone = document.getElementById("telephone").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const formule = document.getElementById("formule").value;
+        const niveau = document.getElementById("niveau-trading").value;
+        const objectif = document.getElementById("objectif").value.trim();
+
+        return {
+            nom,
+            telephone,
+            email,
+            formule,
+            niveau,
+            objectif
+        };
     }
 
-    return { nom, telephone, email, formule, niveau, objectif };
-  }
+    // =========================================
+    // SIGNATURE DE LA CANDIDATURE
+    // =========================================
 
-  async function traiterCandidature() {
-    const data = recupererDonnees();
-    if (!data) return null;
-
-    try {
-      await enregistrerCandidature(data);
-      return data;
-    } catch (erreur) {
-      console.error("Erreur Firebase :", erreur);
-      alert("Impossible d'enregistrer votre candidature. Vérifiez votre connexion et réessayez.");
-      return null;
+    function creerSignature(data) {
+        return JSON.stringify(data);
     }
-  }
 
-  async function envoyerWhatsApp() {
-    const data = await traiterCandidature();
-    if (!data) return;
+    // =========================================
+    // ENREGISTREMENT UNIQUE DANS FIREBASE
+    // =========================================
 
-    const message =
-      "Bonjour DTS FX Académie,\n\n" +
-      "Je souhaite soumettre ma candidature.\n\n" +
-      "Nom : " + data.nom + "\n" +
-      "Téléphone : " + data.telephone + "\n" +
-      "Email : " + data.email + "\n" +
-      "Formule : " + data.formule + "\n" +
-      "Niveau : " + data.niveau + "\n" +
-      "Objectif : " + (data.objectif || "Non précisé");
+    async function enregistrerUneSeuleFois(data) {
+        const signature = creerSignature(data);
 
-    const url =
-      "https://wa.me/" +
-      ACADEMIE_WHATSAPP +
-      "?text=" +
-      encodeURIComponent(message);
+        // La même candidature existe déjà
+        if (
+            candidatureEnregistree &&
+            candidatureEnregistree.signature === signature
+        ) {
+            return candidatureEnregistree.id;
+        }
 
-    window.open(url, "_blank");
-  }
+        // Un enregistrement identique est déjà en cours
+        if (
+            enregistrementEnCours &&
+            signatureEnCours === signature
+        ) {
+            return enregistrementEnCours;
+        }
 
-  async function envoyerGmail() {
-    const data = await traiterCandidature();
-    if (!data) return;
+        // Attendre un éventuel autre enregistrement
+        if (enregistrementEnCours) {
+            await enregistrementEnCours;
+            return enregistrerUneSeuleFois(data);
+        }
 
-    const sujet = encodeURIComponent("Candidature DTS FX Académie");
+        signatureEnCours = signature;
 
-    const message =
-      "Bonjour DTS FX Académie,\n\n" +
-      "Je souhaite soumettre ma candidature.\n\n" +
-      "Nom : " + data.nom + "\n" +
-      "Téléphone : " + data.telephone + "\n" +
-      "Email : " + data.email + "\n" +
-      "Formule : " + data.formule + "\n" +
-      "Niveau : " + data.niveau + "\n" +
-      "Objectif : " + (data.objectif || "Non précisé");
+        enregistrementEnCours = enregistrerCandidature(data);
 
-    const corps = encodeURIComponent(message);
+        try {
+            const id = await enregistrementEnCours;
 
-    const url =
-      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-      ACADEMIE_GMAIL +
-      "&su=" +
-      sujet +
-      "&body=" +
-      corps;
+            candidatureEnregistree = {
+                signature,
+                id
+            };
 
-    window.open(url, "_blank");
-  }
+            return id;
 
-  if (btnWhatsapp) {
-    btnWhatsapp.addEventListener("click", envoyerWhatsApp);
-  }
+        } finally {
+            enregistrementEnCours = null;
+            signatureEnCours = null;
+        }
+    }
 
-  if (btnGmail) {
-    btnGmail.addEventListener("click", envoyerGmail);
-  }
+    // =========================================
+    // CONSTRUCTION DU MESSAGE
+    // =========================================
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-  });
+    function construireMessage(data) {
+        return [
+            "Bonjour DTS FX Académie,",
+            "",
+            "Je souhaite soumettre ma candidature.",
+            "",
+            "Nom : " + data.nom,
+            "Téléphone : " + data.telephone,
+            "Email : " + data.email,
+            "Formule : " + data.formule,
+            "Niveau : " + data.niveau,
+            "Objectif : " + (data.objectif || "Non précisé")
+        ].join("\n");
+    }
+
+    // =========================================
+    // GESTION DES BOUTONS
+    // =========================================
+
+    function definirEtatBoutons(desactive) {
+        if (btnWhatsapp) btnWhatsapp.disabled = desactive;
+        if (btnGmail) btnGmail.disabled = desactive;
+    }
+
+    function ouvrirOnglet() {
+        return window.open("about:blank", "_blank");
+    }
+
+    // =========================================
+    // TRAITEMENT PRINCIPAL
+    // =========================================
+
+    async function traiterEnvoi(canal) {
+        if (actionEnCours) return;
+
+        const data = recupererDonnees();
+
+        if (!data) return;
+
+        actionEnCours = true;
+        definirEtatBoutons(true);
+
+        // Ouvrir l'onglet pendant le clic utilisateur
+        const nouvelOnglet = ouvrirOnglet();
+
+        try {
+            // Enregistrer ou réutiliser la candidature
+            await enregistrerUneSeuleFois(data);
+
+            const message = construireMessage(data);
+
+            let url;
+
+            if (canal === "whatsapp") {
+                url =
+                    "https://wa.me/" +
+                    ACADEMIE_WHATSAPP +
+                    "?text=" +
+                    encodeURIComponent(message);
+
+            } else {
+                const sujet = encodeURIComponent(
+                    "Candidature DTS FX Académie"
+                );
+
+                url =
+                    "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+                    encodeURIComponent(ACADEMIE_GMAIL) +
+                    "&su=" +
+                    sujet +
+                    "&body=" +
+                    encodeURIComponent(message);
+            }
+
+            // Préparer la confirmation uniquement pour WhatsApp
+            if (canal === "whatsapp") {
+               if (typeof window.preparerConfirmationWhatsApp === "function") {
+                   window.preparerConfirmationWhatsApp();
+                }
+            }
+
+            // Rediriger l'onglet ouvert
+            if (nouvelOnglet && !nouvelOnglet.closed) {
+                nouvelOnglet.location.href = url;
+            } else {
+                window.location.href = url;
+            }
+
+        } catch (erreur) {
+            console.error("Erreur lors du traitement :", erreur);
+
+            if (nouvelOnglet && !nouvelOnglet.closed) {
+                nouvelOnglet.close();
+            }
+
+            alert(
+                "Impossible de traiter votre candidature. " +
+                "Vérifiez votre connexion et réessayez."
+            );
+
+        } finally {
+            actionEnCours = false;
+            definirEtatBoutons(false);
+        }
+    }
+
+    // =========================================
+    // EVENEMENTS
+    // =========================================
+
+    if (btnWhatsapp) {
+        btnWhatsapp.addEventListener("click", (e) => {
+            e.preventDefault();
+            traiterEnvoi("whatsapp");
+        });
+    }
+
+    if (btnGmail) {
+        btnGmail.addEventListener("click", (e) => {
+            e.preventDefault();
+            traiterEnvoi("gmail");
+        });
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+    });
 });

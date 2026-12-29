@@ -1,17 +1,198 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dts.fx Académie | À propos</title>
+  <meta name="description" content="Découvrez DTS FX Academy, son histoire, sa vision, ses domaines de formation et son équipe.">
+  <title>DTS FX Academy | À propos</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/jpeg" href="images/11.jpeg">
+
+  <style>
+    /* IDENTITÉ ET VISION */
+    .about-intro {
+      margin-bottom: 30px;
+    }
+
+    .about-values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .about-value-card {
+      padding: 24px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(197,160,89,0.3);
+      border-radius: 14px;
+    }
+
+    .about-value-card h3 {
+      color: #C5A059;
+      margin-bottom: 10px;
+    }
+
+    .about-value-card p {
+      line-height: 1.7;
+    }
+
+    /* HISTOIRE */
+    .about-history {
+      margin-top: 28px;
+      line-height: 1.8;
+    }
+
+    /* ÉQUIPE */
+    .team-section {
+      padding: 55px 0;
+    }
+
+    .team-header {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 35px;
+    }
+
+    .team-header h2 {
+      margin: 12px 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .team-card {
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #DCE3EC;
+      box-shadow: 0 8px 25px rgba(11,19,43,0.08);
+    }
+
+    .team-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      overflow: hidden;
+      background: #0B132B;
+    }
+
+    .team-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .team-card:hover .team-photo {
+      transform: scale(1.04);
+    }
+
+    .team-info {
+      padding: 23px;
+    }
+
+    .team-role {
+      display: inline-block;
+      color: #A47D35;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 9px;
+    }
+
+    .team-info h3 {
+      color: #0B132B;
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    .team-info p {
+      color: #5A6772;
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    .team-responsibility {
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid #DCE3EC;
+      color: #1E293B;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* DOMAINES */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .expertise-card {
+      padding: 23px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(197,160,89,0.3);
+    }
+
+    .expertise-card h3 {
+      color: #C5A059;
+      margin-bottom: 12px;
+    }
+
+    .expertise-card p {
+      line-height: 1.7;
+    }
+
+    .about-engagement {
+      line-height: 1.8;
+    }
+
+    @media (max-width: 800px) {
+      .team-grid,
+      .about-values-grid,
+      .expertise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .team-grid,
+      .about-values-grid,
+      .expertise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-photo-wrap {
+        aspect-ratio: 4 / 4.2;
+      }
+
+      .team-info {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
- <canvas id="dts-constellation-bg" aria-hidden="true"></canvas>
+
+  <canvas id="dts-constellation-bg" aria-hidden="true"></canvas>
+
+  <!-- NAVIGATION -->
   <header class="site-header">
     <nav class="nav-container">
-      <a href="index.html" class="brand-logo">Dts.fx <span>Académie</span></a>
+      <a href="index.html" class="brand-logo">
+        Dts.fx <span>Académie</span>
+      </a>
+
       <ul class="nav-menu">
         <li><a href="index.html">Accueil</a></li>
         <li><a href="programme.html">Programme</a></li>
@@ -21,94 +202,365 @@
     </nav>
   </header>
 
+  <!-- HERO -->
   <section class="hero-banner">
     <div class="hero-banner-inner">
-      <div class="hero-kicker-box">IDENTITÉ • DISCIPLINE • CONTACT</div>
-      <h1>À propos de Dts.fx Académie</h1>
-      <p>Découvrez notre vision de l'enseignement du trading ainsi que nos canaux directs pour échanger et nous rejoindre.</p>
+      <div class="hero-kicker-box">
+        IDENTITÉ • EXCELLENCE • ENGAGEMENT
+      </div>
+
+      <h1>Construire une nouvelle approche de la formation financière</h1>
+
+      <p>
+        Découvrez DTS FX Academy, son histoire, sa vision pédagogique
+        et l'équipe qui contribue à son développement.
+      </p>
+
       <div class="hero-actions">
-        <a href="inscription.html" class="btn-gold-solid">Déposer une demande d'inscription</a>
-        <a href="programme.html" class="btn-outline-light">Découvrir le cursus</a>
+        <a href="#notre-equipe" class="btn-gold-solid">
+          Découvrir notre équipe
+        </a>
+
+        <a href="programme.html" class="btn-outline-light">
+          Découvrir nos formations
+        </a>
       </div>
     </div>
   </section>
 
   <main class="page-wrap">
-<!-- PRÉSENTATION DE L'ACADÉMIE -->
-    <section class="sheet-card">
-      <p class="kicker">À PROPOS DE NOUS</p>
-      <h1 class="sheet-title">Dts.fx Académie</h1>
-      <p class="lead-text full-width-text">Une initiative dédiée à la formation méthodique, à la lecture objective de la structure du marché et à la préservation du capital.</p>
-      <p class="sub-text full-width-text">Nous plaçons la discipline, l'analyse structurée et l'accompagnement pratique au cœur de chaque étape d'apprentissage afin d'aider chaque membre à développer une autonomie durable.</p>
+
+    <!-- PRÉSENTATION -->
+    <section class="sheet-card about-intro">
+
+      <p class="kicker">QUI SOMMES-NOUS ?</p>
+
+      <h2 class="sheet-title">DTS FX Academy</h2>
+
+      <p class="lead-text full-width-text">
+        Une académie dédiée à la transmission des connaissances,
+        au développement des compétences et à la formation méthodique
+        sur les marchés financiers.
+      </p>
+
+      <p class="sub-text full-width-text">
+        Depuis 2024, DTS FX Academy développe une approche pédagogique
+        fondée sur la compréhension des marchés, l'analyse structurée,
+        la discipline et la gestion responsable du risque.
+        Notre ambition est de permettre aux apprenants de construire
+        progressivement leurs propres compétences et leur autonomie.
+      </p>
+
+      <div class="about-history">
+        <h3>Notre histoire</h3>
+
+        <p>
+          Née en 2024, DTS FX Academy s'inscrit dans une volonté de
+          rendre l'apprentissage des marchés financiers plus structuré,
+          accessible et méthodique.
+        </p>
+
+        <p>
+          Au fil de son évolution, l'académie a enrichi son organisation,
+          ses méthodes de travail et ses perspectives de développement.
+          Elle poursuit aujourd'hui la construction d'un environnement
+          d'apprentissage associant formation, pratique et outils numériques.
+        </p>
+      </div>
+
     </section>
 
-    <!-- =========================================
-     À LA RENCONTRE DE VOTRE FORMATION
-     ========================================= -->
-<section id="rencontre-formation" class="dts-about-mentor-section">
-    <div class="dts-about-mentor-header">
-        <span class="dts-about-badge">Direction Pédagogique</span>
-        <h2>À la rencontre de votre formation</h2>
-        <p>Découvrez l'expérience, la méthode et la vision qui structurent l'enseignement chez Dts.fx Académie.</p>
-    </div>
-
-    <div class="dts-about-mentor-card">
-        <div class="dts-about-photo-box">
-            <img src="images/5.jpeg" alt="Photographie professionnelle du coach de Dts.fx Académie" class="dts-about-photo">
-            <div class="dts-exp-pill">5 ans d'expérience</div>
-        </div>
-
-        <div class="dts-about-mentor-content">
-            <span class="dts-about-role">Coach Principal &amp; Analyste SMC / ICT</span>
-            <h3>Coach Dan</h3>
-
-            <div class="dts-about-block">
-                <h4>Parcours dans le trading &amp; 5 ans d'expérience</h4>
-                <p>
-                    Fort de <strong>5 ans d'expérience</strong> sur les marchés financiers, il a bâti son parcours sur l'observation rigoureuse du comportement des prix, la gestion du risque et l'adaptation aux conditions de marché réelles. Son cheminement l'a conduit à structurer des règles claires afin d'éviter l'improvisation et de privilégier la constance.
-                </p>
-            </div>
-
-            <div class="dts-about-block">
-                <h4>Domaines de spécialisation : SMC / ICT</h4>
-                <p>
-                    Sa spécialisation repose sur les concepts institutionnels <strong>SMC (Smart Money Concepts)</strong> et <strong>ICT (Inner Circle Trader)</strong> : lecture de la structure du marché, liquidité, déséquilibres de prix (FVG), zones d'intérêt (POI / Order Blocks), fenêtre temporelle et modèles d'exécution disciplinés.
-                </p>
-            </div>
-
-            <div class="dts-about-block">
-                <h4>Vision de l'enseignement</h4>
-                <p>
-                    Enseigner le trading, ce n'est pas vendre des raccourcis ni des signaux aveugles, mais transmettre une méthode logique, objective et reproductible. Chaque notion est expliquée avec des repères concrets pour que l'étudiant comprenne <em>pourquoi</em> un scénario existe avant de chercher à l'exécuter.
-                </p>
-            </div>
-
-            <div class="dts-about-block">
-                <h4>Approche de l'accompagnement des étudiants</h4>
-                <p>
-                    L'accompagnement se veut progressif, direct et orienté autonomie : explication claire en séance, exercices pratiques sur graphiques, revue des erreurs pour en faire des axes d'amélioration et suivi de la discipline (plan de trading, journal et gestion émotionnelle).
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- INFORMATIONS POUR NOUS REJOINDRE -->
+    <!-- MISSION, VISION ET VALEURS -->
     <section class="sheet-card">
+
+      <p class="kicker">NOTRE IDENTITÉ</p>
+
+      <h2 class="sheet-title">Ce qui guide notre action</h2>
+
+      <div class="about-values-grid">
+
+        <article class="about-value-card">
+          <h3>Notre mission</h3>
+          <p>
+            Transmettre des connaissances financières et des méthodes
+            d'analyse permettant aux apprenants de comprendre les marchés
+            et de développer une pratique disciplinée.
+          </p>
+        </article>
+
+        <article class="about-value-card">
+          <h3>Notre vision</h3>
+          <p>
+            Construire une académie de référence dans la formation
+            financière, reconnue pour la qualité de son enseignement,
+            son innovation et son exigence pédagogique.
+          </p>
+        </article>
+
+        <article class="about-value-card">
+          <h3>Nos valeurs</h3>
+          <p>
+            Discipline, rigueur, transparence, responsabilité,
+            esprit d'analyse et apprentissage continu constituent
+            les principes qui orientent notre travail.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- NOTRE ÉQUIPE -->
+    <section id="notre-equipe" class="team-section">
+
+      <div class="team-header">
+        <span class="dts-about-badge">NOTRE ÉQUIPE</span>
+
+        <h2>Trois profils, une vision commune</h2>
+
+        <p>
+          DTS FX Academy s'appuie sur des compétences complémentaires
+          dans la formation financière, le développement stratégique
+          et l'innovation numérique.
+        </p>
+      </div>
+
+      <div class="team-grid">
+
+        <!-- DAN -->
+        <article class="team-card">
+
+          <div class="team-photo-wrap">
+            <img
+              src="images/12.jpeg"
+              alt="Dan, formateur Forex et SMC ICT chez DTS FX Academy"
+              class="team-photo"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="team-info">
+
+            <span class="team-role">
+              CEO & Coach
+            </span>
+
+            <h3>Dan</h3>
+
+            <p>
+              Dan est à l'origine de DTS FX Academy et intervient dans la formation consacrée au Forex
+              et aux approches SMC et ICT. Son enseignement met
+              l'accent sur la compréhension de la structure du marché,
+              l'analyse de la liquidité et la construction de scénarios
+              de trading disciplinés.
+            </p>
+
+            <div class="team-responsibility">
+              <strong>Responsabilités :</strong><br>
+              Formation Forex, concepts SMC/ICT, analyse des marchés
+              et accompagnement pédagogique.
+            </div>
+
+          </div>
+        </article>
+
+        <!-- BLAQ -->
+        <article class="team-card">
+
+          <div class="team-photo-wrap">
+            <img
+              src="images/13.jpeg"
+              alt="Blaq, formateur spécialisé dans les indices synthétiques"
+              class="team-photo"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="team-info">
+
+            <span class="team-role">
+              Coach spécialiste
+            </span>
+
+            <h3>Blaq</h3>
+
+            <p>
+              Blaq intervient dans le domaine des indices synthétiques.
+              Il contribue à développer les connaissances des apprenants
+              sur ces marchés et à leur transmettre les méthodes
+              d'analyse adaptées à ce domaine.
+            </p>
+
+            <div class="team-responsibility">
+              <strong>Responsabilités :</strong><br>
+              Formation sur les indices synthétiques et accompagnement
+              pédagogique dans ce domaine.
+            </div>
+
+          </div>
+        </article>
+
+        <!-- YOWEL -->
+        <article class="team-card">
+
+          <div class="team-photo-wrap">
+            <img
+              src="images/14.jpeg"
+              alt="Yowel, responsable du développement stratégique et numérique"
+              class="team-photo"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="team-info">
+
+            <span class="team-role">
+              Directeur technique
+            </span>
+
+            <h3>Yowel</h3>
+
+            <p>
+              Yowel contribue à l'évolution de DTS FX Academy à travers
+              la conception de nouvelles initiatives, le développement
+              des outils numériques et l'amélioration de l'organisation
+              des activités de l'académie.
+            </p>
+
+            <div class="team-responsibility">
+              <strong>Responsabilités :</strong><br>
+              Développement numérique, innovation, coordination
+              des projets et évolution de la plateforme de l'académie.
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- DOMAINES D'EXPERTISE -->
+    <section class="sheet-card">
+
+      <p class="kicker">NOS DOMAINES DE FORMATION</p>
+
+      <h2 class="sheet-title">
+        Des compétences complémentaires sur les marchés financiers
+      </h2>
+
+      <p class="sub-text full-width-text">
+        Nos formations s'organisent autour de plusieurs domaines
+        d'apprentissage afin de proposer un parcours progressif
+        et cohérent.
+      </p>
+
+      <div class="expertise-grid">
+
+        <article class="expertise-card">
+          <h3>Forex</h3>
+          <p>
+            Découverte du marché des changes, compréhension des
+            mécanismes de cotation et apprentissage des bases
+            de l'analyse des marchés.
+          </p>
+        </article>
+
+        <article class="expertise-card">
+          <h3>SMC & ICT</h3>
+          <p>
+            Étude de la structure du marché, de la liquidité,
+            des déséquilibres de prix, des zones d'intérêt
+            et des modèles d'analyse.
+          </p>
+        </article>
+
+        <article class="expertise-card">
+          <h3>Indices synthétiques</h3>
+          <p>
+            Formation consacrée à la compréhension et à l'analyse
+            des indices synthétiques, avec des méthodes adaptées
+            à leurs caractéristiques.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ENGAGEMENT PÉDAGOGIQUE -->
+    <section class="sheet-card">
+
+      <p class="kicker">NOTRE ENGAGEMENT</p>
+
+      <h2 class="sheet-title">
+        Former avec méthode, progresser avec discipline
+      </h2>
+
+      <div class="about-engagement">
+
+        <p>
+          Chez DTS FX Academy, nous considérons que la formation
+          ne doit pas se limiter à la mémorisation de concepts.
+          L'apprenant doit comprendre les mécanismes étudiés,
+          apprendre à analyser les situations et développer
+          progressivement sa capacité de décision.
+        </p>
+
+        <p>
+          Notre approche repose sur l'explication des notions,
+          l'observation des graphiques, les exercices pratiques,
+          l'analyse des erreurs et la gestion du risque.
+        </p>
+
+        <p>
+          Notre objectif pédagogique est de favoriser l'autonomie
+          et une meilleure compréhension des responsabilités
+          liées à la pratique du trading.
+        </p>
+
+      </div>
+
+      <div class="hero-actions">
+        <a href="programme.html" class="btn-gold-solid">
+          Explorer le programme
+        </a>
+
+        <a href="inscription.html" class="btn-outline-dark">
+          Rejoindre l'académie
+        </a>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sheet-card">
+
       <div class="split-row">
+
         <div>
-          <p class="kicker">CONTACT &amp; ACCÈS</p>
-          <h2 class="sheet-title">Informations pour nous rejoindre</h2>
-          <p class="sub-text">Contactez-nous pour échanger sur vos objectifs et réserver une session de formation ou d'accompagnement.</p>
+
+          <p class="kicker">CONTACT & ACCÈS</p>
+
+          <h2 class="sheet-title">
+            Échangeons sur votre projet de formation
+          </h2>
+
+          <p class="sub-text">
+            Notre équipe reste disponible pour vous orienter
+            vers les informations et les formations de l'académie.
+          </p>
 
           <div class="contact-item">
             <div class="contact-label">WhatsApp</div>
-            <div class="contact-value">+243 972 742 907 / +243 855 680 022</div>
+            <div class="contact-value">
+              +243 972 742 907 / +243 855 680 022
+            </div>
           </div>
 
           <div class="contact-item">
             <div class="contact-label">E-mail</div>
-            <div class="contact-value">taiteshabani@gmail.com</div>
+            <div class="contact-value">
+              dtsfx.academie@gmail.com
+            </div>
           </div>
 
           <div class="contact-item">
@@ -117,39 +569,87 @@
           </div>
 
           <div class="warning-box">
-            <strong>Avertissement :</strong> Le trading comporte des risques de perte en capital ; les résultats passés ne garantissent pas les résultats futurs.
+            <strong>Avertissement :</strong>
+            Le trading comporte des risques de perte en capital.
+            Les résultats passés ne garantissent pas les résultats futurs.
           </div>
+
         </div>
+
         <figure class="compact-figure full-photo">
-          <img src="images/8.jpeg" alt="Contact direct Dts.fx Académie">
-          <figcaption class="photo-caption">Dts.fx Académie · Un contact direct pour construire votre plan d'apprentissage.</figcaption>
+          <img
+            src="images/8.jpeg"
+            alt="DTS FX Academy"
+            loading="lazy"
+          >
+
+          <figcaption class="photo-caption">
+            DTS FX Academy · Apprendre, comprendre et progresser.
+          </figcaption>
         </figure>
+
       </div>
     </section>
 
   </main>
+
   <script src="script.js"></script>
-  <!-- PETIT RUBAN BLEU BAS DE PAGE -->
+
+  <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="footer-inner">
+
       <div class="footer-grid">
+
         <div>
-          <div class="footer-brand">Dts.fx <span>Académie</span></div>
+
+          <div class="footer-brand">
+            Dts.fx <span>Académie</span>
+          </div>
+
           <ul class="footer-contact-list">
-            <li><strong>WhatsApp :</strong> +243 972 742 907 / +243 855 680 022</li>
-            <li><strong>E-mail :</strong> taiteshabani@gmail.com</li>
-            <li><strong>Instagram :</strong> @Dts_fx</li>
+            <li>
+              <strong>WhatsApp :</strong>
+              +243 972 742 907 / +243 855 680 022
+            </li>
+
+            <li>
+              <strong>E-mail :</strong>
+              dtsfx.academie@gmail.com
+            </li>
+
+            <li>
+              <strong>Instagram :</strong>
+              @Dts_fx
+            </li>
           </ul>
+
         </div>
 
         <div class="footer-disclaimer-box">
-          <span class="footer-disclaimer-title">Avertissement sur les risques</span>
-          Le trading sur les marchés financiers comporte un niveau de risque élevé et peut ne pas convenir à tous les investisseurs. Dts.fx Académie dispense uniquement un enseignement éducatif et méthodologique et ne fournit aucun conseil en investissement ni gestion de portefeuille.
+
+          <span class="footer-disclaimer-title">
+            Avertissement sur les risques
+          </span>
+
+          Le trading sur les marchés financiers comporte un niveau
+          de risque élevé et peut ne pas convenir à tous les investisseurs.
+          DTS FX Academy dispense un enseignement éducatif et méthodologique
+          et ne fournit aucun conseil en investissement ni gestion
+          de portefeuille.
+
         </div>
+
       </div>
 
-      <p class="footer-copy">© 2026 Dts.fx Académie. Tous droits réservés.</p>
+      <p class="footer-copy">
+        © 2026 DTS FX Academy. Tous droits réservés.
+      </p>
+
     </div>
+
   </footer>
+
 </body>
 </html>
