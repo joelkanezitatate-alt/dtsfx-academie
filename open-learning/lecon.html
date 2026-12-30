@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leçon | DTS Open Learning</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="css/open-learning.css">
+</head>
+<body>
+
+<header class="ol-header">
+    <a href="index.html" class="ol-brand">
+        DTS <span>OPEN LEARNING</span>
+    </a>
+    <nav class="ol-nav">
+        <a href="index.html">Accueil</a>
+        <a href="cours.html">Tous les cours</a>
+        <a href="detail-cours.html">Programme</a>
+    </nav>
+</header>
+
+<main class="ol-learning-page">
+
+    <div class="ol-learning-top">
+        <a href="detail-cours.html">← Retour au programme</a>
+        <span>COURS GRATUIT · SMC / ICT</span>
+    </div>
+
+    <div class="ol-learning-layout">
+
+        <aside class="ol-learning-sidebar">
+            <span class="ol-section-label">VOTRE PARCOURS</span>
+            <h3>Initiation au trading SMC / ICT</h3>
+
+            <div class="ol-learning-nav" id="moduleNavigation"></div>
+
+            <div class="ol-learning-final-link">
+                <button type="button" id="finalQuizButton">
+                    Évaluation finale →
+                </button>
+            </div>
+        </aside>
+
+        <section class="ol-learning-content">
+            <div class="ol-learning-progress">
+                <div>
+                    <span id="progressLabel">Module 1 sur 5</span>
+                    <strong id="progressPercent">20 %</strong>
+                </div>
+                <div class="ol-progress-track">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+        <!-- VIDEO FORMATION COMPLETE -->
+<section class="ol-video-section">
+    <span class="ol-section-label">VIDÉO DE LA FORMATION</span>
+    <h2>Formation complète SMC / ICT</h2>
+
+    <div class="ol-video-container">
+        <iframe
+            src="https://www.youtube.com/embed/TfAFMvQJVJM"
+            title="Formation complète SMC / ICT - DTS FX Academy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+            <article id="lessonContent"></article>
+
+            <div id="quizArea"></div>
+
+            <div class="ol-learning-footer">
+                <button type="button" class="ol-btn-secondary ol-learning-prev" id="previousButton">
+                    ← Précédent
+                </button>
+                <button type="button" class="ol-btn-primary" id="nextButton">
+                    Module suivant →
+                </button>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="ol-footer">
+    <p>© 2026 DTS FX Académie — DTS Open Learning.</p>
+    <p>Apprendre aujourd'hui. Progresser demain.</p>
+</footer>
+
+<script>
+/* =========================================
+   DTS OPEN LEARNING
+   CONTENU DU COURS SMC / ICT
+========================================= */
+
+const modules = [
+
+{
+    id: "module1",
+    title: "La structure de marché",
+    subtitle: "Lire la direction du marché",
+    content: `
+        <div class="ol-lesson-intro">
+            <span>MODULE 01 · STRUCTURE</span>
+            <h1>La structure de marché</h1>
+            <p>
+                Comprendre les mouvements du prix pour déterminer
+                s'il faut acheter, vendre ou attendre.
+            </p>
+        </div>
+
+        <h2>1. Comprendre la structure</h2>
+        <p>
+            Le prix n'avance pas en ligne droite. Il progresse par vagues,
+            en dessinant des sommets et des creux. La structure de marché
+            consiste à lire ces mouvements pour identifier la direction
+            générale du marché.
+        </p>
+
+        <h2>2. Les quatre repères essentiels</h2>
+        <div class="ol-concept-grid">
+            <div class="ol-concept-card">
+                <strong>HH — Higher High</strong>
+                <p>Un sommet plus haut que le sommet précédent.</p>
+            </div>
+            <div class="ol-concept-card">
+                <strong>HL — Higher Low</strong>
+                <p>Un creux plus haut que le creux précédent.</p>
+            </div>
+            <div class="ol-concept-card">
+                <strong>LH — Lower High</strong>
+                <p>Un sommet plus bas que le sommet précédent.</p>
+            </div>
+            <div class="ol-concept-card">
+                <strong>LL — Lower Low</strong>
+                <p>Un creux plus bas que le creux précédent.</p>
+            </div>
+        </div>
+
+        <p>
+            Une succession de HH et HL caractérise généralement
+            une tendance haussière. Une succession de LH et LL
+            caractérise généralement une tendance baissière.
+        </p>
+
+        <h2>3. BOS et CHoCH</h2>
+        <div class="ol-definition">
+            <h3>BOS — Break of Structure</h3>
+            <p>
+                Cassure du dernier sommet ou du dernier creux dans
+                le sens de la tendance. Il indique une possible
+                continuation de cette tendance.
+            </p>
+        </div>
+
+        <div class="ol-definition">
+            <h3>CHoCH — Change of Character</h3>
+            <p>
+                Première cassure significative contre la tendance
+                en cours. Elle peut signaler un changement de dynamique
+                ou un retournement possible.
+            </p>
+        </div>
+
+        <h2>4. Exemple de lecture</h2>
+        <p>
+            Dans une tendance haussière, le prix casse son dernier sommet :
+            c'est un BOS haussier. Si, plus tard, il casse sous son dernier
+            creux, cela peut constituer un CHoCH et signaler que les vendeurs
+            reprennent progressivement la main.
+        </p>
+
+        <div class="ol-important-note">
+            <strong>Règle importante</strong>
+            <p>
+                Le biais se décide sur une unité de temps supérieure,
+                par exemple D1 ou H4. Une cassure se valide par la clôture
+                d'une bougie au-delà du niveau, et non par une simple mèche.
+            </p>
+        </div>
+
+        <figure class="ol-lesson-figure">
+    <img src="images/figure-1-structure-marche.png"
+         alt="Schéma de la structure haussière, BOS et CHoCH">
+    <figcaption>
+        Figure 1 — Une tendance haussière enchaîne sommets
+        et creux plus hauts. Les BOS confirment la continuation ;
+        le CHoCH est la première cassure contre la tendance.
+    </figcaption>
+</figure>
+
+        <div class="ol-practice">
+            <h3>À toi de jouer</h3>
+            <p>
+                Sur XAU/USD en H4, marque les cinq derniers sommets
+                et les cinq derniers creux. La structure est-elle
+                haussière, baissière ou sans direction claire ?
+            </p>
+        </div>
+    `,
+    questions: [
+        {
+            q: "Dans une tendance haussière, que représentent HH et HL ?",
+            options: [
+                "Des sommets et des creux plus hauts",
+                "Des sommets et des creux plus bas",
+                "Des zones de liquidité"
+            ],
+            answer: 0,
+            explanation: "HH signifie Higher High et HL signifie Higher Low. Leur succession caractérise généralement une structure haussière."
+        },
+        {
+            q: "Que signifie un BOS dans le sens de la tendance ?",
+            options: [
+                "Un retournement obligatoire",
+                "Une possible continuation de la tendance",
+                "Une absence de liquidité"
+            ],
+            answer: 1,
+            explanation: "Le BOS est une cassure de structure dans le sens de la tendance et indique une possible continuation."
+        }
+    ]
+},
+
+{
+    id: "module2",
+    title: "La liquidité",
+    subtitle: "Comprendre où le prix peut aller",
+    content: `
+        <div class="ol-lesson-intro">
+            <span>MODULE 02 · LIQUIDITÉ</span>
+            <h1>La liquidité</h1>
+            <p>
+                Comprendre où se trouvent les ordres en attente
+                et comment le prix peut venir les chercher.
+            </p>
+        </div>
+
+        <h2>1. Qu'est-ce que la liquidité ?</h2>
+        <p>
+            En SMC/ICT, la liquidité désigne notamment les ordres en attente,
+            les stop-loss et les ordres de cassure regroupés à des niveaux
+            souvent prévisibles sur le graphique.
+        </p>
+
+        <h2>2. Buy-Side et Sell-Side Liquidity</h2>
+
+        <div class="ol-definition">
+            <h3>BSL — Buy-Side Liquidity</h3>
+            <p>
+                Elle se trouve généralement au-dessus des sommets.
+                On y retrouve notamment les stops des vendeurs et
+                les ordres d'achat de cassure.
+            </p>
+        </div>
+
+        <div class="ol-definition">
+            <h3>SSL — Sell-Side Liquidity</h3>
+            <p>
+                Elle se trouve généralement sous les creux.
+                On y retrouve notamment les stops des acheteurs
+                et les ordres de vente de cassure.
+            </p>
+        </div>
+
+        <h2>3. Equal Highs et Equal Lows</h2>
+        <p>
+            Les Equal Highs sont deux sommets situés presque au même niveau.
+            Les Equal Lows sont deux creux situés presque au même niveau.
+            Ces configurations peuvent constituer des réservoirs de liquidité.
+        </p>
+
+        <h2>4. Le Sweep</h2>
+        <p>
+            Un Sweep se produit lorsque le prix dépasse brièvement un niveau,
+            déclenche des ordres, puis revient dans sa zone précédente.
+        </p>
+
+        <div class="ol-important-note">
+            <strong>À retenir</strong>
+            <p>
+                Un niveau très évident n'est pas nécessairement une bonne
+                zone d'entrée. Il peut aussi devenir une cible de liquidité.
+                Un Sweep suivi d'un CHoCH est un signal recherché en SMC/ICT,
+                mais ne garantit pas un retournement.
+            </p>
+        </div>
+
+        <figure class="ol-lesson-figure">
+    <img src="images/figure-2-sweep-liquidite.png"
+         alt="Schéma des Equal Lows et du Sweep">
+    <figcaption>
+        Figure 2 — Deux creux au même niveau attirent les stops
+        des acheteurs. Le Sweep les déclenche, puis le prix repart.
+    </figcaption>
+</figure>
+
+        <div class="ol-practice">
+            <h3>À toi de jouer</h3>
+            <p>
+                Repère des Equal Highs ou des Equal Lows sur ton graphique.
+                Observe si le prix les dépasse brièvement avant de revenir
+                dans sa zone.
+            </p>
+        </div>
+    `,
+    questions: [
+        {
+            q: "Où se trouve généralement la BSL ?",
+            options: [
+                "Sous les creux",
+                "Au-dessus des sommets",
+                "Au niveau des 50 %"
+            ],
+            answer: 1,
+            explanation: "La Buy-Side Liquidity se situe généralement au-dessus des sommets."
+        },
+        {
+            q: "Qu'est-ce qu'un Sweep ?",
+            options: [
+                "Une cassure définitive de tendance",
+                "Un indicateur de volume",
+                "Un dépassement bref d'un niveau suivi d'un retour dans la zone"
+            ],
+            answer: 2,
+            explanation: "Le Sweep correspond au dépassement bref d'un niveau de liquidité suivi d'un retour dans la zone."
+        }
+    ]
+},
+
+{
+    id: "module3",
+    title: "Order Block et FVG",
+    subtitle: "Repérer les zones d'entrée",
+    content: `
+        <div class="ol-lesson-intro">
+            <span>MODULE 03 · ZONES D'ENTRÉE</span>
+            <h1>Order Block et Fair Value Gap</h1>
+            <p>
+                Identifier des zones d'intérêt après une impulsion
+                et une cassure de structure.
+            </p>
+        </div>
+
+        <h2>1. Pourquoi chercher une zone d'entrée ?</h2>
+        <p>
+            Après avoir identifié le biais et la liquidité, il faut
+            rechercher une zone précise où le prix pourrait réagir.
+            Deux concepts sont notamment utilisés en SMC/ICT :
+            l'Order Block et le Fair Value Gap.
+        </p>
+
+        <h2>2. Order Block (OB)</h2>
+        <p>
+            Un Order Block est identifié comme la dernière bougie
+            de sens opposé avant une impulsion qui casse la structure.
+        </p>
+
+        <div class="ol-definition">
+            <h3>Order Block haussier</h3>
+            <p>
+                La dernière bougie baissière avant une forte impulsion
+                à la hausse.
+            </p>
+        </div>
+
+        <div class="ol-definition">
+            <h3>Order Block baissier</h3>
+            <p>
+                La dernière bougie haussière avant une forte impulsion
+                à la baisse.
+            </p>
+        </div>
+
+        <h2>3. Fair Value Gap (FVG)</h2>
+        <p>
+            Un FVG est un déséquilibre de prix laissé par une impulsion rapide.
+            Dans le cas haussier décrit dans le support, la mèche haute
+            de la première bougie et la mèche basse de la troisième
+            ne se touchent pas.
+        </p>
+
+        <p>
+            Le prix peut revenir combler tout ou partie de cet espace.
+            Ce retour peut être observé comme une zone d'intérêt,
+            sans garantie de réaction.
+        </p>
+
+        <div class="ol-important-note">
+            <strong>La combinaison recherchée</strong>
+            <p>
+                Une impulsion qui casse la structure (BOS ou CHoCH)
+                et laisse derrière elle un OB ou un FVG non retesté.
+            </p>
+        </div>
+
+        <figure class="ol-lesson-figure">
+    <img src="images/figure-3-order-block-fvg.png"
+         alt="Schéma illustrant Order Block et Fair Value Gap">
+    <figcaption>
+        Figure 3 — Un Order Block et un Fair Value Gap
+        forment une zone où le prix peut revenir.
+    </figcaption>
+</figure>
+
+        <div class="ol-practice">
+            <h3>À toi de jouer</h3>
+            <p>
+                Sur M15, repère un FVG laissé par une grande bougie.
+                Observe si le prix revient le tester.
+            </p>
+        </div>
+    `,
+    questions: [
+        {
+            q: "Qu'est-ce qu'un Order Block haussier dans le support ?",
+            options: [
+                "La dernière bougie baissière avant une impulsion haussière",
+                "La dernière bougie haussière avant une baisse",
+                "Une ligne horizontale à 50 %"
+            ],
+            answer: 0,
+            explanation: "Le support définit l'OB haussier comme la dernière bougie baissière avant une impulsion à la hausse."
+        },
+        {
+            q: "Que représente un Fair Value Gap ?",
+            options: [
+                "Un indicateur de tendance",
+                "Un déséquilibre de prix laissé par une impulsion rapide",
+                "Un stop-loss obligatoire"
+            ],
+            answer: 1,
+            explanation: "Le FVG est un écart de prix laissé par une impulsion rapide, que le prix peut revenir tester."
+        }
+    ]
+},
+
+{
+    id: "module4",
+    title: "Premium, Discount et Killzones",
+    subtitle: "Savoir où et quand observer le marché",
+    content: `
+        <div class="ol-lesson-intro">
+            <span>MODULE 04 · TEMPS ET PRIX</span>
+            <h1>Premium, Discount et Killzones</h1>
+            <p>
+                Apprendre à situer le prix dans un mouvement
+                et à observer les périodes d'activité du marché.
+            </p>
+        </div>
+
+        <h2>1. Premium et Discount</h2>
+        <p>
+            Trace le dernier mouvement du creux au sommet, puis divise
+            cette amplitude au niveau de 50 %, qui représente l'équilibre.
+        </p>
+
+        <div class="ol-definition">
+            <h3>Premium</h3>
+            <p>
+                La zone située au-dessus de 50 %. Elle est considérée
+                comme relativement chère dans le mouvement étudié.
+            </p>
+        </div>
+
+        <div class="ol-definition">
+            <h3>Discount</h3>
+            <p>
+                La zone située sous 50 %. Elle est considérée
+                comme relativement bon marché dans le mouvement étudié.
+            </p>
+        </div>
+
+        <p>
+            Dans un biais haussier, le cours présente généralement
+            un intérêt pour les achats en Discount. Dans un biais
+            baissier, on recherche plutôt les ventes en Premium.
+        </p>
+
+        <h2>2. OTE — Optimal Trade Entry</h2>
+        <p>
+            Le support présente la zone de retracement comprise entre
+            62 % et 79 % comme une zone OTE recherchée par certains
+            traders ICT.
+        </p>
+
+        <h2>3. Les Killzones</h2>
+        <p>
+            Les Killzones sont des fenêtres horaires pendant lesquelles
+            la liquidité et la volatilité peuvent être plus importantes.
+            Les horaires ci-dessous sont ceux indiqués dans le support
+            de Dan et doivent être adaptés au fuseau horaire.
+        </p>
+
+        <div class="ol-table-wrapper">
+            <table class="ol-session-table">
+                <thead>
+                    <tr>
+                        <th>Session</th>
+                        <th>New York</th>
+                        <th>Paris</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Asie</td>
+                        <td>20h – 00h</td>
+                        <td>02h – 06h</td>
+                    </tr>
+                    <tr>
+                        <td>Londres</td>
+                        <td>02h – 05h</td>
+                        <td>08h – 11h</td>
+                    </tr>
+                    <tr>
+                        <td>New York</td>
+                        <td>07h – 10h</td>
+                        <td>13h – 16h</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ol-important-note">
+            <strong>Attention aux horaires</strong>
+            <p>
+                Les horaires peuvent varier avec les changements d'heure
+                saisonniers. Ils ne constituent pas une garantie de mouvement.
+            </p>
+        </div>
+
+        <div class="ol-practice">
+            <h3>À toi de jouer</h3>
+            <p>
+                Sur l'Or, observe pendant une semaine les périodes pendant
+                lesquelles se forment les mouvements les plus importants.
+            </p>
+        </div>
+    `,
+    questions: [
+        {
+            q: "Dans un biais haussier, quelle zone est généralement recherchée pour acheter ?",
+            options: [
+                "Premium",
+                "Discount",
+                "Au-dessus du dernier sommet uniquement"
+            ],
+            answer: 1,
+            explanation: "Le support présente le Discount comme la zone privilégiée pour rechercher des achats dans un biais haussier."
+        },
+        {
+            q: "Que désigne l'OTE dans le support ?",
+            options: [
+                "Une zone de retracement de 62 % à 79 %",
+                "Une session de marché",
+                "Une cassure de structure"
+            ],
+            answer: 0,
+            explanation: "OTE signifie Optimal Trade Entry. Le support indique une zone de retracement de 62 % à 79 %."
+        }
+    ]
+},
+
+{
+    id: "module5",
+    title: "Construire un setup complet",
+    subtitle: "Étude de cas pédagogique sur XAU/USD",
+    content: `
+        <div class="ol-lesson-intro">
+            <span>MODULE 05 · MISE EN PRATIQUE</span>
+            <h1>Construire un setup complet</h1>
+            <p>
+                Assembler les concepts précédents dans un scénario
+                pédagogique sur l'Or (XAU/USD).
+            </p>
+        </div>
+
+        <div class="ol-important-note">
+            <strong>Exemple pédagogique</strong>
+            <p>
+                Le scénario ci-dessous utilise des niveaux fictifs.
+                Il sert à comprendre une méthode d'analyse et ne constitue
+                pas un signal de trading.
+            </p>
+        </div>
+
+        <h2>Les huit étapes du scénario</h2>
+
+        <div class="ol-setup-steps">
+            <div><strong>01 · Biais (D1/H4)</strong><p>Structure haussière, HH/HL et dernier BOS haussier. Le scénario recherche des achats.</p></div>
+            <div><strong>02 · Zone (H1)</strong><p>Le prix corrige sous 50 % du dernier mouvement et approche un OB ou FVG haussier non testé.</p></div>
+            <div><strong>03 · Moment</strong><p>Le scénario attend une période d'activité de Londres ou de New York.</p></div>
+            <div><strong>04 · Liquidité</strong><p>Dans la zone, le prix balaie des Equal Lows (SSL), puis repasse au-dessus.</p></div>
+            <div><strong>05 · Confirmation (M15/M5)</strong><p>Un CHoCH haussier apparaît comme confirmation potentielle du changement de dynamique.</p></div>
+            <div><strong>06 · Entrée</strong><p>Le scénario étudie une entrée dans le FVG ou l'OB laissé par l'impulsion de confirmation.</p></div>
+            <div><strong>07 · Stop-loss</strong><p>Le stop est placé sous le point bas du Sweep, avec une marge adaptée aux conditions d'exécution.</p></div>
+            <div><strong>08 · Objectif</strong><p>Le prochain réservoir de liquidité situé au-dessus est étudié comme objectif potentiel.</p></div>
+        </div>
+
+        <h2>9. La gestion du risque</h2>
+        <p>
+            Le support de Dan présente un repère pédagogique de risque
+            de 1 % du capital au maximum par trade. Par exemple,
+            1 % de 1 000 $ représente 10 $ de risque.
+        </p>
+
+        <p>
+            La taille de position doit être calculée à partir de la distance
+            du stop-loss et du montant que l'on accepte de risquer,
+            jamais l'inverse.
+        </p>
+
+        <div class="ol-important-note">
+            <strong>Le risque d'abord</strong>
+            <p>
+                Un ratio risque/rendement favorable ne garantit pas
+                un résultat positif. Les frais, le spread, le slippage
+                et les pertes successives doivent être pris en compte.
+                La protection du capital reste prioritaire.
+            </p>
+        </div>
+
+        <figure class="ol-lesson-figure">
+    <img src="images/figure-4-setup-complet.png"
+         alt="Schéma complet du setup haussier sur XAU/USD">
+    <figcaption>
+        Figure 4 — Le setup complet : biais haussier,
+        zone Discount, Sweep, CHoCH, entrée dans le FVG
+        et objectif sur le sommet précédent.
+    </figcaption>
+</figure>
+
+        <div class="ol-practice">
+            <h3>À toi de jouer</h3>
+            <p>
+                Ouvre un graphique XAU/USD en mode démo. Essaie de retrouver
+                les étapes du scénario : biais, zone, liquidité, confirmation,
+                entrée théorique, stop-loss et objectif. Note ton analyse
+                sans engager de capital réel.
+            </p>
+        </div>
+    `,
+    questions: [
+        {
+            q: "Dans le scénario pédagogique, quelle unité de temps sert à définir le biais ?",
+            options: [
+                "D1/H4",
+                "M1 uniquement",
+                "M5 uniquement"
+            ],
+            answer: 0,
+            explanation: "Le scénario commence par la lecture de la structure sur D1/H4."
+        },
+        {
+            q: "Dans l'exemple, où se situe le stop-loss ?",
+            options: [
+                "Au hasard",
+                "Sous le point bas du Sweep",
+                "Toujours à 50 % du mouvement"
+            ],
+            answer: 1,
+            explanation: "Le support place le stop-loss sous le point bas du Sweep, avec une marge adaptée."
+        }
+    ]
+}
+];
+
+/* =========================================
+   QUIZ FINAL
+========================================= */
+
+const finalQuestions = [
+    {
+        q: "Que signifie BOS ?",
+        options: ["Break of Structure", "Balance of Session", "Buy Order Signal"],
+        answer: 0,
+        explanation: "BOS signifie Break of Structure."
+    },
+    {
+        q: "Où se situe généralement la BSL ?",
+        options: ["Sous les creux", "Au-dessus des sommets", "Au niveau de 50 %"],
+        answer: 1,
+        explanation: "La BSL se situe généralement au-dessus des sommets."
+    },
+    {
+        q: "Qu'est-ce qu'un FVG ?",
+        options: ["Un déséquilibre de prix", "Un indicateur de volume", "Un type de stop-loss"],
+        answer: 0,
+        explanation: "Un FVG est un déséquilibre de prix laissé par une impulsion rapide."
+    },
+    {
+        q: "Dans un biais haussier, quelle zone est généralement recherchée pour acheter ?",
+        options: ["Premium", "Discount", "Au-dessus de tous les sommets"],
+        answer: 1,
+        explanation: "Le support présente le Discount comme zone de recherche d'achat dans un biais haussier."
+    },
+    {
+        q: "Sur quoi doit-on baser le calcul de la taille de position ?",
+        options: ["Sur le gain espéré", "Sur la distance du stop et le risque accepté", "Sur le solde entier du compte"],
+        answer: 1,
+        explanation: "La taille de position se calcule à partir du risque accepté et de la distance du stop."
+    }
+];
+
+/* =========================================
+   AFFICHAGE DES MODULES
+========================================= */
+
+const params = new URLSearchParams(window.location.search);
+let currentIndex = modules.findIndex(m => m.id === params.get("id"));
+let isFinalQuiz = params.get("id") === "final";
+
+if (currentIndex < 0 && !isFinalQuiz) currentIndex = 0;
+
+const lessonContent = document.getElementById("lessonContent");
+const quizArea = document.getElementById("quizArea");
+const navigation = document.getElementById("moduleNavigation");
+
+function buildNavigation() {
+    navigation.innerHTML = modules.map((module, index) => `
+        <a href="lecon.html?id=${module.id}"
+           class="${!isFinalQuiz && index === currentIndex ? "active" : ""}">
+            <span>${String(index + 1).padStart(2, "0")}</span>
+            <div>
+                <strong>${module.title}</strong>
+                <small>${module.subtitle}</small>
+            </div>
+        </a>
+    `).join("");
+}
+
+function renderQuiz(questions, title) {
+    quizArea.innerHTML = `
+        <section class="ol-quiz">
+            <span class="ol-section-label">ÉVALUATION</span>
+            <h2>${title}</h2>
+            <p class="ol-quiz-intro">
+                Sélectionne une seule réponse par question.
+                Le corrigé sera affiché après la soumission.
+            </p>
+
+            <form id="quizForm">
+                ${questions.map((question, index) => `
+                    <fieldset class="ol-question">
+                        <legend>${index + 1}. ${question.q}</legend>
+                        ${question.options.map((option, optionIndex) => `
+                            <label class="ol-answer-option">
+                                <input type="radio"
+                                       name="question${index}"
+                                       value="${optionIndex}"
+                                       required>
+                                <span>${option}</span>
+                            </label>
+                        `).join("")}
+                    </fieldset>
+                `).join("")}
+
+                <button type="submit" class="ol-btn-primary ol-submit-quiz">
+                    Soumettre mes réponses
+                </button>
+            </form>
+
+            <div id="quizResult" class="ol-quiz-result" hidden></div>
+        </section>
+    `;
+
+    document.getElementById("quizForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const formData = new FormData(this);
+        let score = 0;
+        let corrections = "";
+
+        questions.forEach((question, index) => {
+            const selected = Number(formData.get("question" + index));
+            const correct = selected === question.answer;
+
+            if (correct) score++;
+
+            corrections += `
+                <div class="ol-correction ${correct ? "correct" : "incorrect"}">
+                    <strong>${index + 1}. ${correct ? "Bonne réponse" : "Réponse incorrecte"}</strong>
+                    <p>${question.explanation}</p>
+                </div>
+            `;
+        });
+
+        const percentage = Math.round(score / questions.length * 100);
+        const result = document.getElementById("quizResult");
+
+        result.hidden = false;
+        result.innerHTML = `
+            <h3>Résultat : ${score}/${questions.length}</h3>
+            <p class="ol-score">${percentage} %</p>
+            <p>${percentage >= 70
+                ? "Bonne progression. Continue à appliquer les concepts avec rigueur."
+                : "Reprends les notions concernées avant de poursuivre."}</p>
+            <h4>Corrigé et explications</h4>
+            ${corrections}
+        `;
+
+        this.querySelectorAll("input").forEach(input => input.disabled = true);
+        this.querySelector("button[type='submit']").disabled = true;
+    });
+}
+
+function renderModule() {
+    const module = modules[currentIndex];
+
+    isFinalQuiz = false;
+    lessonContent.innerHTML = module.content;
+
+    renderQuiz(module.questions, "Quiz du module " + (currentIndex + 1));
+
+    document.getElementById("progressLabel").textContent =
+        "Module " + (currentIndex + 1) + " sur 5";
+
+    document.getElementById("progressPercent").textContent =
+        Math.round((currentIndex + 1) / 5 * 100) + " %";
+
+    document.getElementById("progressBar").style.width =
+        ((currentIndex + 1) / 5 * 100) + "%";
+
+    document.getElementById("previousButton").disabled = currentIndex === 0;
+
+    document.getElementById("nextButton").textContent =
+        currentIndex === 4 ? "Voir l'évaluation finale →" : "Module suivant →";
+
+    document.getElementById("nextButton").onclick = () => {
+        if (currentIndex < 4) {
+            window.location.href = "lecon.html?id=" + modules[currentIndex + 1].id;
+        } else {
+            window.location.href = "lecon.html?id=final";
+        }
+    };
+
+    document.getElementById("previousButton").onclick = () => {
+        if (currentIndex > 0) {
+            window.location.href = "lecon.html?id=" + modules[currentIndex - 1].id;
+        }
+    };
+}
+
+function renderFinalQuiz() {
+    lessonContent.innerHTML = `
+        <div class="ol-lesson-intro">
+            <span>ÉVALUATION FINALE</span>
+            <h1>Vérifiez vos connaissances</h1>
+            <p>
+                Cette évaluation porte sur les cinq modules
+                du cours Initiation au trading SMC / ICT.
+            </p>
+        </div>
+        <div class="ol-important-note">
+            <strong>Avant de commencer</strong>
+            <p>
+                Répondez individuellement aux questions.
+                Votre score et les explications apparaîtront
+                après la soumission.
+            </p>
+        </div>
+    `;
+
+    renderQuiz(finalQuestions, "Quiz final");
+
+    document.getElementById("progressLabel").textContent = "Évaluation finale";
+    document.getElementById("progressPercent").textContent = "100 %";
+    document.getElementById("progressBar").style.width = "100%";
+    document.getElementById("previousButton").disabled = false;
+    document.getElementById("previousButton").onclick = () => {
+        window.location.href = "lecon.html?id=module5";
+    };
+    document.getElementById("nextButton").style.display = "none";
+}
+
+document.getElementById("finalQuizButton").addEventListener("click", () => {
+    window.location.href = "lecon.html?id=final";
+});
+
+buildNavigation();
+
+if (isFinalQuiz) {
+    renderFinalQuiz();
+} else {
+    renderModule();
+}
+</script>
+
+</body>
+</html>
